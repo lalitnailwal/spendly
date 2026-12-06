@@ -2,63 +2,82 @@
 
 {% block title %}Spendly — Track Every Rupee{% endblock %}
 
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">{% endblock %}
+
 {% block content %}
 
-<section class="hero">
-    <div class="hero-inner">
-        <div class="hero-badge"><span class="hero-badge-dot"></span>Free to use · No credit card needed</div>
-        <h1 class="hero-title">
+<section class="hero-v2">
+    <div class="hero-v2-inner">
+
+        <div class="hero-v2-badge">
+            <span class="hero-v2-dot"></span>
+            Free to use · No credit card needed
+        </div>
+
+        <h1 class="hero-v2-title">
             Track every rupee.<br>
-            <em>Know where it goes.</em>
+            <span class="hero-v2-title-accent">Know where it goes.</span>
         </h1>
-        <p class="hero-subtitle">
-            Spendly helps you log expenses, spot patterns, and stay
+
+        <p class="hero-v2-subtitle">
+            Spendly helps you log expenses, spot patterns, and stay<br>
             on budget — without the spreadsheet headache.
         </p>
-        <div class="hero-actions">
-            <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
-            <button type="button" class="btn-primary" id="video-open">See how it works</button>
+
+        <div class="hero-v2-actions">
+            <a href="{{ url_for('register') }}" class="hero-v2-btn">Create free account</a>
+            <a href="#" id="open-demo-modal" class="hero-v2-btn">See how it works</a>
         </div>
-    </div>
-    <div class="hero-visual">
-        <div class="dash">
-            <div class="dash-dots">
-                <span class="dash-dot dash-dot-red"></span>
-                <span class="dash-dot dash-dot-yellow"></span>
-                <span class="dash-dot dash-dot-green"></span>
-            </div>
-            <div class="dash-stats">
-                <div class="dash-stat">
-                    <span class="dash-stat-label">This month</span>
-                    <span class="dash-stat-value">₹18,240</span>
-                    <span class="dash-stat-sub dash-stat-down">+12% vs last</span>
+
+        <div class="hero-v2-mock">
+            <div class="mock-browser">
+                <div class="mock-browser-bar">
+                    <span class="mock-dot mock-dot-red"></span>
+                    <span class="mock-dot mock-dot-yellow"></span>
+                    <span class="mock-dot mock-dot-green"></span>
                 </div>
-                <div class="dash-stat">
-                    <span class="dash-stat-label">Budget left</span>
-                    <span class="dash-stat-value">₹6,760</span>
-                    <span class="dash-stat-sub dash-stat-up">43% remaining</span>
-                </div>
-                <div class="dash-stat">
-                    <span class="dash-stat-label">Transactions</span>
-                    <span class="dash-stat-value">34</span>
-                    <span class="dash-stat-sub">this month</span>
-                </div>
-            </div>
-            <div class="dash-bars">
-                <div class="dash-bar-row">
-                    <span class="dash-bar-cat">Food</span>
-                    <div class="dash-bar-track"><div class="dash-bar dash-bar-food" style="width: 72%"></div></div>
-                </div>
-                <div class="dash-bar-row">
-                    <span class="dash-bar-cat">Travel</span>
-                    <div class="dash-bar-track"><div class="dash-bar dash-bar-travel" style="width: 48%"></div></div>
-                </div>
-                <div class="dash-bar-row">
-                    <span class="dash-bar-cat">Bills</span>
-                    <div class="dash-bar-track"><div class="dash-bar dash-bar-bills" style="width: 38%"></div></div>
+                <div class="mock-browser-body">
+                    <div class="mock-stats">
+                        <div class="mock-stat-card">
+                            <span class="mock-stat-label">This month</span>
+                            <span class="mock-stat-value">₹18,240</span>
+                            <span class="mock-stat-sub mock-stat-sub--danger">+12% vs last</span>
+                        </div>
+                        <div class="mock-stat-card">
+                            <span class="mock-stat-label">Budget left</span>
+                            <span class="mock-stat-value">₹6,760</span>
+                            <span class="mock-stat-sub mock-stat-sub--success">43% remaining</span>
+                        </div>
+                        <div class="mock-stat-card">
+                            <span class="mock-stat-label">Transactions</span>
+                            <span class="mock-stat-value">34</span>
+                            <span class="mock-stat-sub">this month</span>
+                        </div>
+                    </div>
+                    <div class="mock-cats">
+                        <div class="mock-cat-row">
+                            <span class="mock-cat-label">Food</span>
+                            <div class="mock-cat-track">
+                                <div class="mock-cat-bar mock-cat-bar--orange" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="mock-cat-row">
+                            <span class="mock-cat-label">Travel</span>
+                            <div class="mock-cat-track">
+                                <div class="mock-cat-bar mock-cat-bar--blue" style="width: 55%"></div>
+                            </div>
+                        </div>
+                        <div class="mock-cat-row">
+                            <span class="mock-cat-label">Bills</span>
+                            <div class="mock-cat-track">
+                                <div class="mock-cat-bar mock-cat-bar--purple" style="width: 38%"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
+
     </div>
 </section>
 
@@ -90,12 +109,20 @@
     </div>
 </section>
 
-<div class="modal" id="video-modal" role="dialog" aria-modal="true" aria-label="How Spendly works" hidden>
+<!-- Demo modal -->
+<div id="demo-modal" class="modal-overlay" aria-hidden="true">
     <div class="modal-box">
-        <button type="button" class="modal-close" id="video-close" aria-label="Close video">&times;</button>
-        <div class="modal-video">
-            <iframe id="video-frame" title="How Spendly works"
-                    allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <button class="modal-close" id="close-demo-modal" aria-label="Close">&times;</button>
+        <div class="modal-video-wrapper">
+            <iframe
+                id="demo-iframe"
+                src=""
+                data-src="https://www.youtube.com/embed/dQw4w9WgXcQ?enablejsapi=1"
+                title="Spendly demo"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
         </div>
     </div>
 </div>
@@ -104,35 +131,40 @@
 
 {% block scripts %}
 <script>
-    (function () {
-        var VIDEO_URL = "https://www.youtube-nocookie.com/embed/jNQXAC9IVRw?autoplay=1&rel=0";
-        var modal = document.getElementById("video-modal");
-        var frame = document.getElementById("video-frame");
-        var openBtn = document.getElementById("video-open");
-        var closeBtn = document.getElementById("video-close");
+(function () {
+    const modal    = document.getElementById('demo-modal');
+    const iframe   = document.getElementById('demo-iframe');
+    const openBtn  = document.getElementById('open-demo-modal');
+    const closeBtn = document.getElementById('close-demo-modal');
 
-        function openModal() {
-            frame.src = VIDEO_URL;
-            modal.hidden = false;
-            document.body.style.overflow = "hidden";
-            closeBtn.focus();
-        }
+    function openModal() {
+        iframe.src = iframe.dataset.src;
+        modal.setAttribute('aria-hidden', 'false');
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+    }
 
-        function closeModal() {
-            modal.hidden = true;
-            frame.src = "";
-            document.body.style.overflow = "";
-            openBtn.focus();
-        }
+    function closeModal() {
+        iframe.src = '';
+        modal.setAttribute('aria-hidden', 'true');
+        modal.classList.remove('is-open');
+        document.body.style.overflow = '';
+    }
 
-        openBtn.addEventListener("click", openModal);
-        closeBtn.addEventListener("click", closeModal);
-        modal.addEventListener("click", function (e) {
-            if (e.target === modal) closeModal();
-        });
-        document.addEventListener("keydown", function (e) {
-            if (e.key === "Escape" && !modal.hidden) closeModal();
-        });
-    })();
+    openBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        openModal();
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+    });
+}());
 </script>
 {% endblock %}
